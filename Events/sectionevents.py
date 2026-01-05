@@ -16,8 +16,6 @@ class Event:
         self.wait.until(EC.element_to_be_clickable(self.event_section)).click()
         time.sleep(1)
     def event_card(self):
-        card_event = self.driver.find_element(*self.music)
-        self.driver.execute_script("arguments[0].scrollIntoView();", card_event)
-        time.sleep(3)
-        card_event.click()
-        time.sleep(3)
+        for i in range(10):
+             self.driver.execute_script("window.scrollBy(0, 200);")
+             time.sleep(1)
